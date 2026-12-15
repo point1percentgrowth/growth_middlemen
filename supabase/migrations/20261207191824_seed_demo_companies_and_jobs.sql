@@ -1,0 +1,96 @@
+/*
+# Seed demo companies and jobs
+
+1. Data
+- 6 demo companies with fixed UUIDs (stable across rebuilds), flagged is_demo = true.
+- 12 demo jobs across categories (engineering, design, product, data, marketing,
+  operations, education), varied work modes, employment types, experience levels,
+  salaries. Flagged is_demo = true with stable demo_key slugs.
+2. Security
+- No policy changes. Rows are visible through public read policies and clearly
+  distinguished from user-generated data by the is_demo flag.
+*/
+
+INSERT INTO public.companies (id, owner_id, name, industry, location, size, website, description, culture, benefits, is_verified, is_demo) VALUES
+  ('11111111-1111-4111-8111-111111111111', NULL, 'Northwind Labs', 'Software & Technology', 'San Francisco, CA', '201-500', 'https://northwind-labs.example.com', 'Northwind Labs builds developer infrastructure used by thousands of engineering teams. Our platform handles billions of events per day for customers ranging from startups to Fortune 500 enterprises.', 'We are a remote-first team that writes things down, ships in small increments, and reviews each other''s work with care. Deep work is protected; meetings are few and purposeful.', 'Fully remote, equity for every employee, annual learning stipend, 30 days paid leave, home office budget', true, true),
+  ('22222222-2222-4222-8222-222222222222', NULL, 'Meridian Health', 'Healthcare', 'Boston, MA', '501-1,000', 'https://meridianhealth.example.com', 'Meridian Health modernizes patient records for hospital networks across North America. Our software is used in over 400 hospitals and touches 12 million patient records.', 'Mission-driven and clinically rigorous. Every feature is validated with practicing clinicians before release. We hire people who sweat the details because patients depend on them.', 'Comprehensive health cover, pension with 6% match, hybrid schedule, continuing education fund', true, true),
+  ('33333333-3333-4333-8333-333333333333', NULL, 'Atlas Fintech', 'Financial Services', 'London, UK', '51-200', 'https://atlasfintech.example.com', 'Atlas Fintech provides cross-border payment rails for mid-market businesses. We move over $2B annually across 40 currencies with a compliance-first approach.', 'Fast-paced but never reckless. Regulatory precision is part of the craft. Teams own their services end to end, from architecture to on-call.', 'Competitive salary, stock options, private medical, 25 days leave, quarterly team offsites', true, true),
+  ('44444444-4444-4444-8444-444444444444', NULL, 'Verdant Studio', 'Design & Creative', 'Amsterdam, NL', '11-50', 'https://verdantstudio.example.com', 'Verdant Studio is an independent product design agency partnering with ambitious startups on brand, product, and design systems.', 'Small senior team, no juniors, no bureaucracy. Portfolio over resumes. We take on few clients and go deep with each.', 'Four-day work week, creative retreats twice a year, top-tier tooling budget', true, true),
+  ('55555555-5555-4555-8555-555555555555', NULL, 'Cobalt Logistics', 'Logistics & Supply Chain', 'Chicago, IL', '1,001-5,000', 'https://cobaltlogistics.example.com', 'Cobalt Logistics operates a nationwide freight network with 3,000 vehicles and 28 distribution hubs, moving goods for retail and manufacturing clients.', 'Operational excellence through data. Dispatchers, engineers, and analysts sit in the same room and solve the same problems.', 'Stable hours, tuition reimbursement, internal promotion pipeline, gym allowance', true, true),
+  ('66666666-6666-4666-8666-666666666666', NULL, 'Lumen Learning', 'Education Technology', 'Remote (Global)', '201-500', 'https://lumenlearning.example.com', 'Lumen Learning builds adaptive courseware that helps universities improve completion rates. Over 1.5 million students learn with our products each year.', 'Remote across 19 countries. Async by default, written culture, results measured by outcomes not hours.', 'Async remote, 40 days leave, annual in-person gathering, hardware and coworking budget', true, true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.jobs (id, company_id, title, description, responsibilities, skills, qualifications, category, location, work_mode, employment_type, experience_level, salary_min, salary_max, application_deadline, status, is_demo, demo_key, created_at) VALUES
+  ('aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', 'Senior Backend Engineer',
+   'We are looking for a Senior Backend Engineer to design and scale the event ingestion pipeline that processes billions of events per day. You will own services end to end, from architecture decisions to production operations, and work closely with a team of experienced engineers.',
+   'Design, build, and operate high-throughput distributed services. Lead architecture reviews and mentor mid-level engineers. Improve observability, reliability, and cost efficiency of the ingestion pipeline. Collaborate with product and infrastructure teams on roadmap.',
+   'Go, PostgreSQL, Kafka, Kubernetes, distributed systems, observability',
+   '5+ years of backend engineering experience, deep knowledge of at least one compiled language, experience operating production systems at scale',
+   'Engineering', 'San Francisco, CA', 'remote', 'full-time', 'senior', 150000, 195000, '2026-01-31', 'open', true, 'northwind-senior-backend', now() - interval '2 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000002', '22222222-2222-4222-8222-222222222222', 'Clinical Product Manager',
+   'Meridian Health seeks a Clinical Product Manager to lead our patient records module. You will work directly with clinicians, translate their workflows into product requirements, and own the roadmap for one of our fastest-growing modules.',
+   'Gather requirements from hospital partners and clinical staff. Prioritize a roadmap balancing regulatory requirements and customer requests. Define success metrics and run experiments. Coordinate with engineering, design, and compliance.',
+   'Product management, healthcare workflows, stakeholder management, analytics, roadmap planning',
+   '4+ years in product management, healthcare or clinical software experience strongly preferred, excellent written communication',
+   'Product', 'Boston, MA', 'hybrid', 'full-time', 'mid', 120000, 150000, '2026-01-15', 'open', true, 'meridian-clinical-pm', now() - interval '4 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000003', '33333333-3333-4333-8333-333333333333', 'Compliance Analyst (Payments)',
+   'Atlas Fintech is hiring a Compliance Analyst to strengthen our cross-border payments compliance program. You will review transactions, support regulatory reporting, and help shape policies as we expand into new corridors.',
+   'Run daily transaction monitoring and escalate suspicious activity. Prepare regulatory reports for UK and EU authorities. Maintain and improve AML policies. Partner with engineering on automated screening rules.',
+   'AML, KYC, regulatory reporting, SQL, risk assessment, attention to detail',
+   '3+ years in payments compliance or financial crime, knowledge of UK/EU regulatory frameworks, strong analytical skills',
+   'Operations', 'London, UK', 'onsite', 'full-time', 'mid', 55000, 70000, '2026-02-10', 'open', true, 'atlas-compliance-analyst', now() - interval '1 day'),
+  ('aaaaaaaa-0000-4000-8000-000000000004', '44444444-4444-4444-8444-444444444444', 'Senior Product Designer',
+   'Verdant Studio is looking for a Senior Product Designer to lead engagements for early-stage startup clients. You will own projects from first workshop to polished design system, working directly with founders.',
+   'Run discovery workshops with client founders. Design flows, interfaces, and prototypes for web and mobile products. Build and maintain design systems. Present work and iterate with clients.',
+   'Figma, design systems, prototyping, typography, client communication',
+   '5+ years of product design experience, a strong portfolio of shipped digital products, experience working directly with clients or founders',
+   'Design', 'Amsterdam, NL', 'hybrid', 'full-time', 'senior', 75000, 95000, '2026-01-20', 'open', true, 'verdant-senior-designer', now() - interval '6 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000005', '55555555-5555-4555-8555-555555555555', 'Data Scientist, Network Optimization',
+   'Cobalt Logistics is hiring a Data Scientist to improve freight routing across our nationwide network. Your models will directly reduce empty miles and delivery times for thousands of shipments per day.',
+   'Build and productionize route optimization models. Analyze dispatch data to find network inefficiencies. Partner with operations teams to deploy recommendations. Communicate findings to senior leadership.',
+   'Python, SQL, optimization, machine learning, geospatial analysis, communication',
+   '3+ years of data science experience, strong Python and SQL, experience with optimization or geospatial problems preferred',
+   'Data', 'Chicago, IL', 'hybrid', 'full-time', 'mid', 110000, 140000, '2026-02-01', 'open', true, 'cobalt-data-scientist', now() - interval '3 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000006', '66666666-6666-4666-8666-666666666666', 'Frontend Engineer (React)',
+   'Lumen Learning is hiring a Frontend Engineer to build the student-facing courseware experience used by over a million learners. You will craft accessible, fast interfaces and shape our frontend architecture.',
+   'Build and maintain React components for the learning experience. Improve accessibility to WCAG 2.2 AA standards. Optimize performance for low-bandwidth regions. Collaborate with designers and learning scientists.',
+   'React, TypeScript, accessibility, performance, CSS, testing',
+   '3+ years of frontend experience with React, strong grasp of accessibility, care for detail in UI engineering',
+   'Engineering', 'Remote (Global)', 'remote', 'full-time', 'mid', 90000, 120000, '2026-01-25', 'open', true, 'lumen-frontend', now() - interval '5 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000007', '11111111-1111-4111-8111-111111111111', 'Developer Advocate',
+   'Northwind Labs is looking for a Developer Advocate to be the bridge between our platform and the developers who use it. You will write technical content, speak at events, and channel community feedback into the product.',
+   'Write documentation, tutorials, and sample applications. Represent the company at conferences and meetups. Grow and support the developer community. Provide product feedback from the field.',
+   'Technical writing, public speaking, JavaScript or Go, developer communities, API design',
+   '3+ years as a developer or advocate, ability to explain complex systems simply, existing community presence a plus',
+   'Marketing', 'Remote (US)', 'remote', 'full-time', 'mid', 110000, 140000, '2026-01-18', 'open', true, 'northwind-devrel', now() - interval '8 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000008', '22222222-2222-4222-8222-222222222222', 'Quality Assurance Engineer',
+   'Meridian Health seeks a QA Engineer to safeguard the reliability of our patient records platform. You will design test strategies for regulated software and automate regression coverage across web and integrations.',
+   'Write and maintain automated test suites. Design test plans for regulated releases. Run regression and release validation. Track quality metrics and drive defects to resolution.',
+   'Test automation, Playwright or Cypress, SQL, healthcare software, defect tracking',
+   '3+ years in QA for web applications, experience with regulated or clinical software a plus, meticulous approach',
+   'Engineering', 'Boston, MA', 'hybrid', 'full-time', 'mid', 85000, 105000, '2026-02-05', 'open', true, 'meridian-qa', now() - interval '10 days'),
+  ('aaaaaaaa-0000-4000-8000-000000000009', '33333333-3333-4333-8333-333333333333', 'Growth Marketing Lead',
+   'Atlas Fintech is hiring a Growth Marketing Lead to own acquisition for our mid-market payments product. You will run paid and organic channels and build the playbook for expansion into new markets.',
+   'Own paid acquisition channels and budget. Run experiments on landing pages and funnels. Build content and SEO strategy for financial buyers. Report on CAC, LTV, and pipeline impact.',
+   'Paid acquisition, SEO, analytics, experiment design, B2B marketing',
+   '5+ years in B2B growth marketing, experience in fintech or regulated products, data-driven mindset',
+   'Marketing', 'London, UK', 'hybrid', 'full-time', 'senior', 80000, 100000, '2026-01-22', 'open', true, 'atlas-growth-lead', now() - interval '12 days'),
+  ('aaaaaaaa-0000-4000-8000-00000000000a', '44444444-4444-4444-8444-444444444444', 'Design Intern (Summer)',
+   'Verdant Studio offers a paid summer internship for an emerging designer. You will work alongside senior designers on real client projects and finish the summer with shipped work in your portfolio.',
+   'Support senior designers on client projects. Produce wireframes, mockups, and prototypes. Participate in critiques and workshops. Present final work to clients at the end of the internship.',
+   'Figma, visual design, curiosity, receptiveness to feedback',
+   'Enrolled in or recently graduated from a design program, a small portfolio of personal or academic projects, hunger to learn',
+   'Design', 'Amsterdam, NL', 'onsite', 'internship', 'entry', 24000, 30000, '2026-03-01', 'open', true, 'verdant-design-intern', now() - interval '15 days'),
+  ('aaaaaaaa-0000-4000-8000-00000000000b', '55555555-5555-4555-8555-555555555555', 'Operations Manager, Hub Network',
+   'Cobalt Logistics is hiring an Operations Manager to run day-to-day performance for a distribution hub cluster. You will lead hub supervisors and own service levels, safety, and cost targets.',
+   'Manage hub supervisors across 3 distribution centers. Own on-time performance and cost per shipment. Implement safety and process improvements. Partner with transport and customer teams.',
+   'Operations management, lean processes, team leadership, data literacy, problem solving',
+   '5+ years of operations experience with team leadership, logistics or distribution background, comfortable with operational data',
+   'Operations', 'Chicago, IL', 'onsite', 'full-time', 'lead', 95000, 120000, '2026-02-15', 'open', true, 'cobalt-ops-manager', now() - interval '7 days'),
+  ('aaaaaaaa-0000-4000-8000-00000000000c', '66666666-6666-4666-8666-666666666666', 'Freelance Curriculum Writer',
+   'Lumen Learning seeks freelance curriculum writers to help build new course modules for partner universities. Fully remote, flexible schedule, per-module compensation.',
+   'Write and structure course content in the authoring platform. Align materials with learning outcomes. Revise based on learning science review. Work to module deadlines.',
+   'Academic writing, instructional design, subject expertise, meeting deadlines',
+   'Subject-matter expertise in statistics, biology, or economics; experience writing instructional content; graduate degree preferred',
+   'Education', 'Remote (Global)', 'remote', 'freelance', 'mid', 40000, 60000, '2026-03-15', 'open', true, 'lumen-curriculum-writer', now() - interval '1 day')
+ON CONFLICT (id) DO NOTHING;
