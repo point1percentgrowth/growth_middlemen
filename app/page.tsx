@@ -32,15 +32,9 @@ import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { fetchJobs } from '@/lib/jobs';
-<<<<<<< HEAD
 import { createClient } from '@/lib/postgres/client';
 import { JOB_CATEGORIES, companyInitials } from '@/lib/format';
 import type { JobWithCompany } from '@/lib/types';
-=======
-import { createClient } from '@/lib/supabase/client';
-import { JOB_CATEGORIES, companyInitials } from '@/lib/format';
-import type { JobWithCompany } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 const CATEGORY_ICONS: Record<string, typeof Briefcase> = {
   Engineering: Briefcase,

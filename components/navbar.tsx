@@ -12,11 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-<<<<<<< HEAD
 import { useAuth, DASHBOARD_BY_ROLE } from '@/lib/auth-context';
-=======
-import { useAuth, DASHBOARD_BY_ROLE } from '@/lib/supabase/auth-context';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 import { Logo } from './logo';
 
 const NAV_LINKS = [

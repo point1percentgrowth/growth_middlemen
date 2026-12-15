@@ -15,17 +15,10 @@ import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { JOB_CATEGORIES, EXPERIENCE_LEVEL_LABELS } from '@/lib/format';
 import type { SeekerProfile } from '@/lib/types';
-=======
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
-import { JOB_CATEGORIES, EXPERIENCE_LEVEL_LABELS } from '@/lib/format';
-import type { SeekerProfile } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 import type { LucideIcon } from 'lucide-react';
 import { User, Bell } from 'lucide-react';
 
@@ -52,7 +45,6 @@ export default function SeekerProfilePage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/dashboard/profile'); return; }
     if (user.role !== 'seeker') { router.push('/employer'); return; }
-<<<<<<< HEAD
     const postgres = createClient();
     (async () => {
       const [profileRes, skillsRes] = await Promise.all([
@@ -61,16 +53,6 @@ export default function SeekerProfilePage() {
       ]);
       if (!profileRes.data) {
         await postgres.from('job_seeker_profiles').insert({ user_id: user.id });
-=======
-    const supabase = createClient();
-    (async () => {
-      const [profileRes, skillsRes] = await Promise.all([
-        supabase.from('job_seeker_profiles').select('*').eq('user_id', user.id).maybeSingle(),
-        supabase.from('candidate_skills').select('*').eq('seeker_id', user.id),
-      ]);
-      if (!profileRes.data) {
-        await supabase.from('job_seeker_profiles').insert({ user_id: user.id });
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       } else {
         setProfile(profileRes.data as SeekerProfile);
       }
@@ -107,13 +89,8 @@ export default function SeekerProfilePage() {
   async function addSkill() {
     const skill = skillInput.trim();
     if (!skill || !user) return;
-<<<<<<< HEAD
     const postgres = createClient();
     const { error } = await postgres.from('candidate_skills').insert({ seeker_id: user.id, skill });
-=======
-    const supabase = createClient();
-    const { error } = await supabase.from('candidate_skills').insert({ seeker_id: user.id, skill });
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
     if (error) {
       if (error.message.includes('duplicate')) toast({ title: 'Skill already added' });
       return;
@@ -124,26 +101,16 @@ export default function SeekerProfilePage() {
 
   async function removeSkill(skill: string) {
     if (!user) return;
-<<<<<<< HEAD
     const postgres = createClient();
     await postgres.from('candidate_skills').delete().eq('seeker_id', user.id).eq('skill', skill);
-=======
-    const supabase = createClient();
-    await supabase.from('candidate_skills').delete().eq('seeker_id', user.id).eq('skill', skill);
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
     setSkills((s) => s.filter((x) => x !== skill));
   }
 
   async function handleSave() {
     if (!user) return;
     setSaving(true);
-<<<<<<< HEAD
     const postgres = createClient();
     const { error } = await postgres
-=======
-    const supabase = createClient();
-    const { error } = await supabase
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       .from('job_seeker_profiles')
       .update({
         headline: profile.headline || null,

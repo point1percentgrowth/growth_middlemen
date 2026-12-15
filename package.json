@@ -27,10 +27,6 @@
     "@radix-ui/react-menubar": "^1.1.1",
     "@radix-ui/react-navigation-menu": "^1.2.0",
     "@radix-ui/react-popover": "^1.1.1",
-<<<<<<< HEAD
-=======
-    "@radix-ui/react-progress": "^1.1.0",
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
     "@radix-ui/react-radio-group": "^1.2.0",
     "@radix-ui/react-scroll-area": "^1.1.0",
     "@radix-ui/react-select": "^2.1.1",
@@ -43,10 +39,6 @@
     "@radix-ui/react-toggle": "^1.1.0",
     "@radix-ui/react-toggle-group": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.2",
-<<<<<<< HEAD
-=======
-    "@supabase/supabase-js": "^2.58.0",
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
     "@types/node": "20.6.2",
     "@types/pg": "^8.23.1",
     "@types/react": "18.2.22",

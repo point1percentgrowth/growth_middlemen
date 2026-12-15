@@ -8,19 +8,11 @@ import { Badge } from '@/components/ui/badge';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { JobCard } from '@/components/job-card';
-<<<<<<< HEAD
 import { createClient } from '@/lib/postgres/client';
 import { fetchJobs } from '@/lib/jobs';
 import { companyInitials } from '@/lib/format';
 import type { Company } from '@/lib/types';
 import type { JobWithCompany } from '@/lib/types';
-=======
-import { createClient } from '@/lib/supabase/client';
-import { fetchJobs } from '@/lib/jobs';
-import { companyInitials } from '@/lib/format';
-import type { Company } from '@/lib/supabase/types';
-import type { JobWithCompany } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 export default function CompanyProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -31,13 +23,8 @@ export default function CompanyProfilePage({ params }: { params: Promise<{ id: s
   useEffect(() => {
     setLoading(true);
     (async () => {
-<<<<<<< HEAD
       const postgres = createClient();
       const { data } = await postgres
-=======
-      const supabase = createClient();
-      const { data } = await supabase
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
         .from('companies')
         .select('*')
         .eq('id', id)

@@ -6,15 +6,9 @@ import { Bookmark, BookmarkCheck, MapPin, Clock, BadgeCheck } from 'lucide-react
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import type { JobWithCompany } from '@/lib/types';
-=======
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
-import type { JobWithCompany } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 import {
   WORK_MODE_LABELS,
   EMPLOYMENT_TYPE_LABELS,
@@ -49,7 +43,6 @@ export function JobCard({ job, saved = false, onUnsave, showDemoBadge = true }: 
       return;
     }
     setSaving(true);
-<<<<<<< HEAD
     const postgres = createClient();
     if (isSaved) {
       await postgres.from('saved_jobs').delete().eq('job_id', job.id).eq('seeker_id', user.id);
@@ -57,15 +50,6 @@ export function JobCard({ job, saved = false, onUnsave, showDemoBadge = true }: 
       onUnsave?.(job.id);
     } else {
       const { error } = await postgres
-=======
-    const supabase = createClient();
-    if (isSaved) {
-      await supabase.from('saved_jobs').delete().eq('job_id', job.id).eq('seeker_id', user.id);
-      setIsSaved(false);
-      onUnsave?.(job.id);
-    } else {
-      const { error } = await supabase
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
         .from('saved_jobs')
         .insert({ job_id: job.id, seeker_id: user.id });
       if (error) {

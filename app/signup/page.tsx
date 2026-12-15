@@ -9,13 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import type { UserRole } from '@/lib/types';
-=======
-import { useAuth } from '@/lib/supabase/auth-context';
-import type { UserRole } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 function SignupForm() {
   const router = useRouter();

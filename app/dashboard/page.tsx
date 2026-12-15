@@ -13,17 +13,10 @@ import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { fetchJobs } from '@/lib/jobs';
 import type { JobWithCompany, Application, SeekerProfile } from '@/lib/types';
-=======
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
-import { fetchJobs } from '@/lib/jobs';
-import type { JobWithCompany, Application, SeekerProfile } from '@/lib/supabase/types';
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 const NAV = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -47,29 +40,17 @@ export default function SeekerDashboardPage() {
     if (!user) { router.push('/login?next=/dashboard'); return; }
     if (user.role !== 'seeker') { router.push('/employer'); return; }
 
-<<<<<<< HEAD
     const postgres = createClient();
     (async () => {
       const [profileRes, appsRes, savedRes] = await Promise.all([
         postgres.from('job_seeker_profiles').select('*').eq('user_id', user.id).maybeSingle(),
         postgres
-=======
-    const supabase = createClient();
-    (async () => {
-      const [profileRes, appsRes, savedRes] = await Promise.all([
-        supabase.from('job_seeker_profiles').select('*').eq('user_id', user.id).maybeSingle(),
-        supabase
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
           .from('applications')
           .select('*, jobs(title)')
           .eq('seeker_id', user.id)
           .order('created_at', { ascending: false })
           .limit(6),
-<<<<<<< HEAD
         postgres.from('saved_jobs').select('job_id').eq('seeker_id', user.id),
-=======
-        supabase.from('saved_jobs').select('job_id').eq('seeker_id', user.id),
->>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       ]);
 
       setProfile((profileRes.data as SeekerProfile) || null);
