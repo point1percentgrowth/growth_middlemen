@@ -9,10 +9,10 @@ import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { fetchJobs } from '@/lib/jobs';
-import type { JobWithCompany } from '@/lib/supabase/types';
+import type { JobWithCompany } from '@/lib/types';
 import type { LucideIcon } from 'lucide-react';
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
@@ -33,9 +33,9 @@ export default function SavedJobsPage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/dashboard/saved'); return; }
     if (user.role !== 'seeker') { router.push('/employer'); return; }
-    const supabase = createClient();
+    const postgres = createClient();
     (async () => {
-      const { data } = await supabase
+      const { data } = await postgres
         .from('saved_jobs')
         .select('job_id')
         .eq('seeker_id', user.id);

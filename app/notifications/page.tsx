@@ -7,10 +7,10 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { timeAgo } from '@/lib/format';
-import type { NotificationRow } from '@/lib/supabase/types';
+import type { NotificationRow } from '@/lib/types';
 
 export default function NotificationsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -21,8 +21,8 @@ export default function NotificationsPage() {
   useEffect(() => {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/notifications'); return; }
-    const supabase = createClient();
-    supabase
+    const postgres = createClient();
+    postgres
       .from('notifications')
       .select('*')
       .eq('user_id', user.id)
@@ -36,8 +36,8 @@ export default function NotificationsPage() {
 
   async function markAllRead() {
     if (!user) return;
-    const supabase = createClient();
-    await supabase
+    const postgres = createClient();
+    await postgres
       .from('notifications')
       .update({ is_read: true })
       .eq('user_id', user.id)

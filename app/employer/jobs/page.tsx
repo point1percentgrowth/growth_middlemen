@@ -16,10 +16,10 @@ import { JobStatusBadge } from '@/components/status-badges';
 import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { timeAgo } from '@/lib/format';
-import type { Job } from '@/lib/supabase/types';
+import type { Job } from '@/lib/types';
 
 export default function ManageJobsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -33,11 +33,11 @@ export default function ManageJobsPage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/employer/jobs'); return; }
     if (user.role !== 'employer') { router.push('/dashboard'); return; }
-    const supabase = createClient();
+    const postgres = createClient();
     (async () => {
-      const { data: comp } = await supabase.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
+      const { data: comp } = await postgres.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
       if (!comp) { setLoading(false); return; }
-      const { data } = await supabase
+      const { data } = await postgres
         .from('jobs')
         .select('*')
         .eq('company_id', comp.id)
@@ -48,8 +48,8 @@ export default function ManageJobsPage() {
   }, [user, authLoading, router]);
 
   async function setJobStatus(job: Job, status: Job['status']) {
-    const supabase = createClient();
-    const { error } = await supabase.from('jobs').update({ status }).eq('id', job.id);
+    const postgres = createClient();
+    const { error } = await postgres.from('jobs').update({ status }).eq('id', job.id);
     if (error) {
       toast({ title: 'Could not update job', variant: 'destructive' });
       return;
@@ -60,8 +60,8 @@ export default function ManageJobsPage() {
 
   async function handleDelete() {
     if (!deleteTarget) return;
-    const supabase = createClient();
-    const { error } = await supabase.from('jobs').delete().eq('id', deleteTarget.id);
+    const postgres = createClient();
+    const { error } = await postgres.from('jobs').delete().eq('id', deleteTarget.id);
     if (error) {
       toast({ title: 'Could not delete job', variant: 'destructive' });
       return;

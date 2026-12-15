@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import type { ApplicationStatus, JobStatus } from '@/lib/supabase/types';
+import type { ApplicationStatus, JobStatus } from '@/lib/types';
 import { APPLICATION_STATUS_LABELS } from '@/lib/format';
 
 const APPLICATION_STYLES: Record<ApplicationStatus, string> = {

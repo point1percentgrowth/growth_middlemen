@@ -17,14 +17,14 @@ import { useToast } from '@/hooks/use-toast';
 import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { fetchJob, fetchJobs } from '@/lib/jobs';
 import {
   WORK_MODE_LABELS, EMPLOYMENT_TYPE_LABELS, EXPERIENCE_LEVEL_LABELS,
   formatSalary, companyInitials,
 } from '@/lib/format';
-import type { JobWithCompany } from '@/lib/supabase/types';
+import type { JobWithCompany } from '@/lib/types';
 
 export default function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -62,14 +62,14 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
   async function submitApplication() {
     if (!user || !job) return;
     setApplying(true);
-    const supabase = createClient();
-    const { data: profile } = await supabase
+    const postgres = createClient();
+    const { data: profile } = await postgres
       .from('job_seeker_profiles')
       .select('resume_url')
       .eq('user_id', user.id)
       .maybeSingle();
 
-    const { error } = await supabase.from('applications').insert({
+    const { error } = await postgres.from('applications').insert({
       job_id: job.id,
       seeker_id: user.id,
       cover_letter: coverLetter || null,
@@ -86,7 +86,6 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
       });
       return;
     }
-    await supabase.from('jobs').update({ views: job.views + 1 }).eq('id', job.id);
     setAlreadyApplied(true);
     setApplyOpen(false);
     toast({ title: 'Application submitted', description: `${job.title} — the hiring team will review your profile.` });

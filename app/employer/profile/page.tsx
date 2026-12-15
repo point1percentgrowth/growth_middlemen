@@ -13,10 +13,10 @@ import {
 } from '@/components/ui/select';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { companyInitials } from '@/lib/format';
-import type { Company } from '@/lib/supabase/types';
+import type { Company } from '@/lib/types';
 
 export default function EmployerProfilePage() {
   const { user, loading: authLoading } = useAuth();
@@ -73,7 +73,7 @@ export default function EmployerProfilePage() {
       return;
     }
     setSaving(true);
-    const supabase = createClient();
+    const postgres = createClient();
     const payload = {
       name: company.name.trim(),
       logo_url: company.logo_url || null,
@@ -85,12 +85,12 @@ export default function EmployerProfilePage() {
       culture: company.culture || null,
       benefits: company.benefits || null,
     };
-    const { data: existing } = await supabase.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
+    const { data: existing } = await postgres.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
     let error;
     if (existing) {
-      ({ error } = await supabase.from('companies').update(payload).eq('id', existing.id));
+      ({ error } = await postgres.from('companies').update(payload).eq('id', existing.id));
     } else {
-      ({ error } = await supabase.from('companies').insert({ ...payload, owner_id: user.id }));
+      ({ error } = await postgres.from('companies').insert({ ...payload, owner_id: user.id }));
     }
     setSaving(false);
     if (error) {

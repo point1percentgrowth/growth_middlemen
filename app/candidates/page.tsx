@@ -13,10 +13,10 @@ import {
 } from '@/components/ui/select';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { EXPERIENCE_LEVEL_LABELS, WORK_MODE_LABELS } from '@/lib/format';
-import type { SeekerProfile, WorkMode, ExperienceLevel } from '@/lib/supabase/types';
+import type { SeekerProfile, WorkMode, ExperienceLevel } from '@/lib/types';
 
 type Candidate = SeekerProfile & {
   users: { full_name: string; email: string } | null;
@@ -38,8 +38,8 @@ export default function CandidateSearchPage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/candidates'); return; }
     if (user.role === 'seeker') { router.push('/dashboard'); return; }
-    const supabase = createClient();
-    supabase
+    const postgres = createClient();
+    postgres
       .from('job_seeker_profiles')
       .select('*, users(full_name, email), candidate_skills(skill)')
       .order('created_at', { ascending: false })
@@ -103,7 +103,7 @@ export default function CandidateSearchPage() {
 
           {error && (
             <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
-              Could not load candidates. Add your Supabase keys and reload.
+              Could not load candidates. Check the PostgreSQL connection and reload.
             </div>
           )}
 

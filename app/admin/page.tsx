@@ -12,10 +12,10 @@ import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { timeAgo, companyInitials } from '@/lib/format';
-import type { Company, Job, PlatformUser } from '@/lib/supabase/types';
+import type { Company, Job, PlatformUser } from '@/lib/types';
 
 type Report = {
   id: string;
@@ -46,14 +46,14 @@ export default function AdminPage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/admin'); return; }
     if (user.role !== 'admin') { router.push('/'); return; }
-    const supabase = createClient();
+    const postgres = createClient();
     (async () => {
       const [usersRes, companiesRes, jobsRes, reportsRes, appsCountRes] = await Promise.all([
-        supabase.from('users').select('*').order('created_at', { ascending: false }).limit(50),
-        supabase.from('companies').select('*').order('created_at', { ascending: false }).limit(50),
-        supabase.from('jobs').select('*').order('created_at', { ascending: false }).limit(50),
-        supabase.from('reports').select('*').eq('status', 'pending').order('created_at', { ascending: false }),
-        supabase.from('applications').select('id', { count: 'exact', head: true }),
+        postgres.from('users').select('*').order('created_at', { ascending: false }).limit(50),
+        postgres.from('companies').select('*').order('created_at', { ascending: false }).limit(50),
+        postgres.from('jobs').select('*').order('created_at', { ascending: false }).limit(50),
+        postgres.from('reports').select('*').eq('status', 'pending').order('created_at', { ascending: false }),
+        postgres.from('applications').select('id', { count: 'exact', head: true }),
       ]);
       const allUsers = (usersRes.data as PlatformUser[]) || [];
       setUsers(allUsers);
@@ -71,8 +71,8 @@ export default function AdminPage() {
   }, [user, authLoading, router]);
 
   async function toggleVerify(company: Company) {
-    const supabase = createClient();
-    const { error } = await supabase
+    const postgres = createClient();
+    const { error } = await postgres
       .from('companies')
       .update({ is_verified: !company.is_verified })
       .eq('id', company.id);
@@ -85,8 +85,8 @@ export default function AdminPage() {
   }
 
   async function updateJobStatus(job: Job, status: Job['status']) {
-    const supabase = createClient();
-    const { error } = await supabase.from('jobs').update({ status }).eq('id', job.id);
+    const postgres = createClient();
+    const { error } = await postgres.from('jobs').update({ status }).eq('id', job.id);
     if (error) {
       toast({ title: 'Could not update job', variant: 'destructive' });
       return;
@@ -96,8 +96,8 @@ export default function AdminPage() {
   }
 
   async function resolveReport(report: Report, status: Report['status']) {
-    const supabase = createClient();
-    const { error } = await supabase.from('reports').update({ status }).eq('id', report.id);
+    const postgres = createClient();
+    const { error } = await postgres.from('reports').update({ status }).eq('id', report.id);
     if (error) {
       toast({ title: 'Could not update report', variant: 'destructive' });
       return;

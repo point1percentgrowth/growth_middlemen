@@ -1,4 +1,4 @@
-import type { JobWithCompany } from '@/lib/supabase/types';
+import type { JobWithCompany } from '@/lib/types';
 
 export interface JobFilters {
   q?: string;

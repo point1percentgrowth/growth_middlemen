@@ -12,10 +12,10 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { JOB_CATEGORIES } from '@/lib/format';
-import type { Job } from '@/lib/supabase/types';
+import type { Job } from '@/lib/types';
 
 interface Props {
   mode: 'new' | 'edit';
@@ -91,8 +91,8 @@ export function JobForm({ mode, jobId }: Props) {
       return;
     }
     setSaving(true);
-    const supabase = createClient();
-    const { data: comp } = await supabase.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
+    const postgres = createClient();
+    const { data: comp } = await postgres.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
     if (!comp) {
       toast({ title: 'Company profile needed', description: 'Set up your company profile first.', variant: 'destructive' });
       router.push('/employer/profile');
@@ -119,9 +119,9 @@ export function JobForm({ mode, jobId }: Props) {
 
     let error;
     if (mode === 'edit' && jobId) {
-      ({ error } = await supabase.from('jobs').update(payload).eq('id', jobId));
+      ({ error } = await postgres.from('jobs').update(payload).eq('id', jobId));
     } else {
-      ({ error } = await supabase.from('jobs').insert(payload));
+      ({ error } = await postgres.from('jobs').insert(payload));
     }
     setSaving(false);
     if (error) {

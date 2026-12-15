@@ -13,10 +13,10 @@ import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { fetchJobs } from '@/lib/jobs';
-import type { JobWithCompany, Application, SeekerProfile } from '@/lib/supabase/types';
+import type { JobWithCompany, Application, SeekerProfile } from '@/lib/types';
 
 const NAV = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -40,17 +40,17 @@ export default function SeekerDashboardPage() {
     if (!user) { router.push('/login?next=/dashboard'); return; }
     if (user.role !== 'seeker') { router.push('/employer'); return; }
 
-    const supabase = createClient();
+    const postgres = createClient();
     (async () => {
       const [profileRes, appsRes, savedRes] = await Promise.all([
-        supabase.from('job_seeker_profiles').select('*').eq('user_id', user.id).maybeSingle(),
-        supabase
+        postgres.from('job_seeker_profiles').select('*').eq('user_id', user.id).maybeSingle(),
+        postgres
           .from('applications')
           .select('*, jobs(title)')
           .eq('seeker_id', user.id)
           .order('created_at', { ascending: false })
           .limit(6),
-        supabase.from('saved_jobs').select('job_id').eq('seeker_id', user.id),
+        postgres.from('saved_jobs').select('job_id').eq('seeker_id', user.id),
       ]);
 
       setProfile((profileRes.data as SeekerProfile) || null);

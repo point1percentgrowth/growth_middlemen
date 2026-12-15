@@ -6,9 +6,9 @@ import { MapPin, Search, CheckCircle2, Building2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { createClient } from '@/lib/supabase/client';
+import { createClient } from '@/lib/postgres/client';
 import { companyInitials } from '@/lib/format';
-import type { Company } from '@/lib/supabase/types';
+import type { Company } from '@/lib/types';
 
 export default function CompaniesPage() {
   const [companies, setCompanies] = useState<Company[]>([]);
@@ -52,7 +52,7 @@ export default function CompaniesPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           {error && (
             <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
-              Could not load companies. Add your Supabase keys and reload.
+              Could not load companies. Check the PostgreSQL connection and reload.
             </div>
           )}
           {loading ? (

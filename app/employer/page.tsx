@@ -12,10 +12,10 @@ import { JobStatusBadge } from '@/components/status-badges';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
-import { useAuth } from '@/lib/supabase/auth-context';
-import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/lib/auth-context';
+import { createClient } from '@/lib/postgres/client';
 import { timeAgo } from '@/lib/format';
-import type { Job, Application, Company } from '@/lib/supabase/types';
+import type { Job, Application, Company } from '@/lib/types';
 import type { LucideIcon } from 'lucide-react';
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
@@ -42,9 +42,9 @@ export default function EmployerDashboardPage() {
     if (!user) { router.push('/login?next=/employer'); return; }
     if (user.role !== 'employer') { router.push('/dashboard'); return; }
 
-    const supabase = createClient();
+    const postgres = createClient();
     (async () => {
-      const { data: companyData } = await supabase
+      const { data: companyData } = await postgres
         .from('companies')
         .select('*')
         .eq('owner_id', user.id)
@@ -54,8 +54,8 @@ export default function EmployerDashboardPage() {
 
       if (comp) {
         const [jobsRes, appsRes] = await Promise.all([
-          supabase.from('jobs').select('*').eq('company_id', comp.id).order('created_at', { ascending: false }),
-          supabase
+          postgres.from('jobs').select('*').eq('company_id', comp.id).order('created_at', { ascending: false }),
+          postgres
             .from('applications')
             .select('*, jobs(title, company_id)')
             .eq('jobs.company_id', comp.id)
