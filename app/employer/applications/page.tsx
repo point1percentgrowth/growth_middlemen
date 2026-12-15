@@ -17,10 +17,17 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
+<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { APPLICATION_STATUS_LABELS, timeAgo } from '@/lib/format';
 import type { Application, ApplicationStatus } from '@/lib/types';
+=======
+import { useAuth } from '@/lib/supabase/auth-context';
+import { createClient } from '@/lib/supabase/client';
+import { APPLICATION_STATUS_LABELS, timeAgo } from '@/lib/format';
+import type { Application, ApplicationStatus } from '@/lib/supabase/types';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 type AppRow = Application & {
   jobs: { title: string; company_id: string } | null;
@@ -46,6 +53,7 @@ export default function EmployerApplicationsPage() {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/employer/applications'); return; }
     if (user.role !== 'employer') { router.push('/dashboard'); return; }
+<<<<<<< HEAD
     const postgres = createClient();
     (async () => {
       const { data: comp } = await postgres.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
@@ -54,6 +62,16 @@ export default function EmployerApplicationsPage() {
       const jobIds = (jobs || []).map((j) => j.id);
       if (jobIds.length === 0) { setLoading(false); return; }
       const { data } = await postgres
+=======
+    const supabase = createClient();
+    (async () => {
+      const { data: comp } = await supabase.from('companies').select('id').eq('owner_id', user.id).maybeSingle();
+      if (!comp) { setLoading(false); return; }
+      const { data: jobs } = await supabase.from('jobs').select('id').eq('company_id', comp.id);
+      const jobIds = (jobs || []).map((j) => j.id);
+      if (jobIds.length === 0) { setLoading(false); return; }
+      const { data } = await supabase
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
         .from('applications')
         .select('*, jobs(title, company_id), users!applications_seeker_id_fkey(full_name, email)')
         .in('job_id', jobIds)
@@ -64,8 +82,13 @@ export default function EmployerApplicationsPage() {
   }, [user, authLoading, router]);
 
   async function updateStatus(app: AppRow, status: ApplicationStatus) {
+<<<<<<< HEAD
     const postgres = createClient();
     const { error } = await postgres
+=======
+    const supabase = createClient();
+    const { error } = await supabase
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       .from('applications')
       .update({ status, updated_at: new Date().toISOString() })
       .eq('id', app.id);
@@ -73,7 +96,11 @@ export default function EmployerApplicationsPage() {
       toast({ title: 'Could not update status', variant: 'destructive' });
       return;
     }
+<<<<<<< HEAD
     await postgres.from('notifications').insert({
+=======
+    await supabase.from('notifications').insert({
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       user_id: app.seeker_id,
       title: `Application ${APPLICATION_STATUS_LABELS[status].toLowerCase()}`,
       body: `Your application for ${app.jobs?.title || 'a job'} moved to ${APPLICATION_STATUS_LABELS[status]}.`,
@@ -86,8 +113,13 @@ export default function EmployerApplicationsPage() {
 
   async function scheduleInterview() {
     if (!reviewApp || !scheduleDate) return;
+<<<<<<< HEAD
     const postgres = createClient();
     const { error } = await postgres.from('interviews').insert({
+=======
+    const supabase = createClient();
+    const { error } = await supabase.from('interviews').insert({
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       application_id: reviewApp.id,
       scheduled_at: new Date(scheduleDate).toISOString(),
       stage: 'First interview',

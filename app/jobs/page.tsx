@@ -17,7 +17,11 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { fetchJobs, type JobFilters } from '@/lib/jobs';
 import { JOB_CATEGORIES } from '@/lib/format';
+<<<<<<< HEAD
 import type { JobWithCompany } from '@/lib/types';
+=======
+import type { JobWithCompany } from '@/lib/supabase/types';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest first' },
@@ -49,7 +53,11 @@ export default function JobsPage() {
     try {
       setJobs(await fetchJobs(f));
     } catch {
+<<<<<<< HEAD
       setError('Could not load jobs. Check the PostgreSQL connection and reload.');
+=======
+      setError('Could not load jobs. If the database is not connected yet, add your Supabase keys and reload.');
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
     } finally {
       setLoading(false);
     }

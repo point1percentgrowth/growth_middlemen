@@ -8,7 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+<<<<<<< HEAD
 import { useAuth, DASHBOARD_BY_ROLE } from '@/lib/auth-context';
+=======
+import { useAuth, DASHBOARD_BY_ROLE } from '@/lib/supabase/auth-context';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 function LoginForm() {
   const router = useRouter();

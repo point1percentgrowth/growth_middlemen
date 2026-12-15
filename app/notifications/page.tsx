@@ -7,10 +7,17 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
+<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { timeAgo } from '@/lib/format';
 import type { NotificationRow } from '@/lib/types';
+=======
+import { useAuth } from '@/lib/supabase/auth-context';
+import { createClient } from '@/lib/supabase/client';
+import { timeAgo } from '@/lib/format';
+import type { NotificationRow } from '@/lib/supabase/types';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 export default function NotificationsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -21,8 +28,13 @@ export default function NotificationsPage() {
   useEffect(() => {
     if (authLoading) return;
     if (!user) { router.push('/login?next=/notifications'); return; }
+<<<<<<< HEAD
     const postgres = createClient();
     postgres
+=======
+    const supabase = createClient();
+    supabase
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       .from('notifications')
       .select('*')
       .eq('user_id', user.id)
@@ -36,8 +48,13 @@ export default function NotificationsPage() {
 
   async function markAllRead() {
     if (!user) return;
+<<<<<<< HEAD
     const postgres = createClient();
     await postgres
+=======
+    const supabase = createClient();
+    await supabase
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
       .from('notifications')
       .update({ is_read: true })
       .eq('user_id', user.id)

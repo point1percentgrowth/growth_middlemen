@@ -3,7 +3,11 @@ import type {
   EmploymentType,
   ExperienceLevel,
   WorkMode,
+<<<<<<< HEAD
 } from './types';
+=======
+} from './supabase/types';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 
 export const BRAND = {
   name: '.1%Growth',

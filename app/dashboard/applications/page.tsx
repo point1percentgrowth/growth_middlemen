@@ -9,10 +9,17 @@ import { ApplicationStatusBadge } from '@/components/status-badges';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
+<<<<<<< HEAD
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { APPLICATION_STATUS_FLOW } from '@/lib/format';
 import type { Application } from '@/lib/types';
+=======
+import { useAuth } from '@/lib/supabase/auth-context';
+import { createClient } from '@/lib/supabase/client';
+import { APPLICATION_STATUS_FLOW } from '@/lib/format';
+import type { Application } from '@/lib/supabase/types';
+>>>>>>> 3fe5402393f8e372bec6da30ead5104fcdafe35d
 import type { LucideIcon } from 'lucide-react';
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
