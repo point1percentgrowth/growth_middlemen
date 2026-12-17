@@ -59,6 +59,14 @@ export default function CandidateSearchPage() {
     return true;
   });
 
+  async function startChat(candidateId: string) {
+    const response = await fetch('/api/conversations', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userId: candidateId }) });
+    if (response.ok) {
+      const result = await response.json();
+      router.push(`/messages?conversation=${result.id}`);
+    }
+  }
+
   if (authLoading || !user) {
     return <div className="flex min-h-screen items-center justify-center text-muted-foreground">Loading…</div>;
   }
@@ -165,7 +173,7 @@ export default function CandidateSearchPage() {
                         </a>
                       )}
                     </div>
-                    <Button variant="outline" size="sm">View Profile</Button>
+                    <div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => startChat(c.user_id)}>Message</Button><Button variant="outline" size="sm">View Profile</Button></div>
                   </div>
                 </div>
               ))}

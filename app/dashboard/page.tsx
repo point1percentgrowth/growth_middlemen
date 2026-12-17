@@ -13,6 +13,7 @@ import { JobCard } from '@/components/job-card';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { DashboardNav } from '@/components/dashboard-nav';
+import { AutoApplyCard } from '@/components/auto-apply-card';
 import { useAuth } from '@/lib/auth-context';
 import { createClient } from '@/lib/postgres/client';
 import { fetchJobs } from '@/lib/jobs';
@@ -96,6 +97,7 @@ export default function SeekerDashboardPage() {
         <div className="mx-auto flex max-w-7xl gap-8 px-4 py-8 sm:px-6">
           <DashboardNav items={NAV} />
           <div className="min-w-0 flex-1 space-y-8">
+            <AutoApplyCard />
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border bg-card p-5 shadow-sm">
                 <div className="flex items-center justify-between">

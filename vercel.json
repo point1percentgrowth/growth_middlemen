@@ -3,7 +3,10 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "bindings": [
+        { "type": "service", "service": "python-server", "format": "url", "env": "AI_SERVICE_URL" }
+      ]
     },
     "python-server": {
       "root": "python-server",
@@ -15,5 +18,8 @@
       "source": "/(.*)",
       "destination": { "service": "app" }
     }
+  ],
+  "crons": [
+    { "path": "/api/cron/auto-apply", "schedule": "0 * * * *" }
   ]
 }

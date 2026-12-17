@@ -9,8 +9,9 @@ export async function POST(request: NextRequest) {
   if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email) || typeof password !== 'string' || password.length < 12 || typeof fullName !== 'string' || !fullName.trim() || !['seeker', 'employer'].includes(role) || (role === 'employer' && !companyName?.trim())) {
     return NextResponse.json({ error: 'Enter valid details and a password of at least 12 characters.' }, { status: 400 });
   }
-  const client = await db.connect();
+  let client;
   try {
+    client = await db.connect();
     await client.query('BEGIN');
     const user = (await client.query('INSERT INTO users(email,password_hash,full_name,role) VALUES($1,$2,$3,$4) RETURNING id,email,full_name,role,avatar_url,created_at', [email.trim().toLowerCase(), await hashPassword(password), fullName.trim(), role])).rows[0];
     if (role === 'employer') {
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
     response.cookies.set(COOKIE_NAME, createSession(user.id, user.role), sessionCookieOptions);
     return response;
   } catch (error: any) {
-    await client.query('ROLLBACK');
+    if (client) await client.query('ROLLBACK').catch(() => undefined);
     return NextResponse.json({ error: error?.code === '23505' ? 'An account with this email already exists.' : 'Could not create account.' }, { status: error?.code === '23505' ? 409 : 500 });
-  } finally { client.release(); }
+  } finally { client?.release(); }
 }

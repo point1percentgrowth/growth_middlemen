@@ -22,21 +22,22 @@ function LoginForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password }) });
-    const result = await response.json();
-    if (!response.ok) {
+    try {
+      const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password }) });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: 'Sign in failed', description: result.error || 'Could not sign in.', variant: 'destructive' });
+        return;
+      }
+      await refreshUser();
+      const role = result.user?.role || 'seeker';
+      toast({ title: 'Welcome back' });
+      router.push(searchParams.get('next') || DASHBOARD_BY_ROLE[role as keyof typeof DASHBOARD_BY_ROLE] || '/');
+    } catch {
+      toast({ title: 'Sign in failed', description: 'The server could not be reached. Please try again.', variant: 'destructive' });
+    } finally {
       setLoading(false);
-      toast({
-        title: 'Sign in failed',
-        description: result.error,
-        variant: 'destructive',
-      });
-      return;
     }
-    await refreshUser();
-    const role = result.user?.role || 'seeker';
-    toast({ title: 'Welcome back' });
-    router.push(searchParams.get('next') || DASHBOARD_BY_ROLE[role as keyof typeof DASHBOARD_BY_ROLE] || '/');
   }
 
   return (

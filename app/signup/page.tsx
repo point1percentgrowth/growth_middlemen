@@ -37,21 +37,21 @@ function SignupForm() {
       return;
     }
     setLoading(true);
-    const response = await fetch('/api/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password, fullName, role, companyName }) });
-    const result = await response.json();
-    if (!response.ok) {
+    try {
+      const response = await fetch('/api/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password, fullName, role, companyName }) });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: 'Sign up failed', description: result.error || 'Could not create the account.', variant: 'destructive' });
+        return;
+      }
+      await refreshUser();
+      toast({ title: 'Account created', description: 'Complete your profile to get started.' });
+      router.push(role === 'employer' ? '/employer/profile' : '/dashboard/profile');
+    } catch {
+      toast({ title: 'Sign up failed', description: 'The server could not be reached. Please try again.', variant: 'destructive' });
+    } finally {
       setLoading(false);
-      toast({
-        title: 'Sign up failed',
-        description: result.error,
-        variant: 'destructive',
-      });
-      return;
     }
-    await refreshUser();
-    setLoading(false);
-    toast({ title: 'Account created', description: 'Complete your profile to get started.' });
-    router.push(role === 'employer' ? '/employer/profile' : '/dashboard/profile');
   }
 
   return (
